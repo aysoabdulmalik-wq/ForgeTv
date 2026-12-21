@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge</title>
+<link rel="icon" type="image/png" href="branding/Forge-Icon.png">
+<script>
+(function(){try{
+  var root=document.documentElement;
+  var t=localStorage.getItem('forge-theme');if(t)root.dataset.theme=t;
+  var x=localStorage.getItem('forge-transparency');if(x)root.dataset.transparency=x;
+  var c=localStorage.getItem('forge-sidebar-collapsed');if(c)root.dataset.sidebar=c==='1'?'collapsed':'expanded';
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.2 10.7 12 3.4l8.8 7.3V20a1 1 0 0 1-1 1h-5v-6.4H10V21H4.2a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2.1 4.7-4.7 2.1 2.1-4.7z"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="13" rx="2.2"/><path d="M8 20h9a4 4 0 0 0 4-4V8"/><path d="M6.3 8.3h6.4M6.3 12h4.4"/></symbol>
+  <symbol id="i-clapper" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13.5" rx="2.2"/><path d="M3 10.5h18M7 6.5l3-3 3 3M13 6.5l3-3 3 3"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.6 13.9 9l6.4 2-6.4 2-1.9 6.4L10.1 13 3.7 11l6.4-2z"/><path d="M19 3.2v3.2M17.4 4.8h3.2"/></symbol>
+  <symbol id="i-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.1"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M7.5 14.2h2M14.5 14.2h2M7.5 17.6h2M14.5 17.6h2"/></symbol>
+  <symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.4 5.4 3.6L10 15.6z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 5v4h4"/><path d="M12 7.5V12l3.2 2"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.6 2.2"/><path d="M3 12h3.5M17.5 12H21"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14l10-10M19 13v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.2 3.6h11.6v17l-5.8-4-5.8 4z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.4"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.4c3.8 0 5 10 8.8 10H21M3 17h3.4c1.9 0 3-2.4 4-5M17 7h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4L20 12z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5v14L9 12zM5 5h2v14H5z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 4-8 8 8 8V4zM20 4v16l-8-8 8-8z"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 19V9M9.3 19V5M14.7 19v-7M20 19v-4"/></symbol>
+  <symbol id="i-aspect" viewBox="0 0 24 24"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><rect x="7" y="8" width="10" height="8" rx="1.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="M10 10.4a2.5 2.5 0 1 0 0 3.2M17.5 10.4a2.5 2.5 0 1 0 0 3.2"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4h3l4 3V7l-4 3z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-quality" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="11" cy="17" r="1.6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6"/></symbol>
+  <symbol id="i-hd" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.4"/><path d="M7.5 9.5v5M7.5 12h2.6M10.1 9.5v5M14 9.5v5h1.6a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 15.6 9.5z"/></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <filter id="forgeSharpen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feConvolveMatrix id="forgeSharpenKernel" order="3" preserveAlpha="true" edgeMode="duplicate"
+      kernelMatrix="0 0 0 0 1 0 0 0 0"/>
+  </filter>
+</svg>
+
+<div id="app">
+  <div id="winbar">
+    <div class="win-drag"><span class="win-dot"></span><span>FORGE</span></div>
+    <div class="win-actions">
+      <button class="win-btn" data-win="minimize" aria-label="Minimize" title="Minimize">
+        <svg width="18" height="18" viewBox="0 0 13 13" fill="none"><path d="M3 6.5h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="win-btn" data-win="togglemax" aria-label="Maximize" title="Maximize">
+        <svg width="18" height="18" viewBox="0 0 13 13" fill="none"><rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.4" rx="1.2"/></svg>
+      </button>
+      <button class="win-btn win-close" data-win="close" aria-label="Close" title="Close">
+        <svg width="18" height="18" viewBox="0 0 13 13" fill="none"><path d="M3.5 3.5l6 6M9.5 3.5l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="shell">
+    <aside id="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="branding/Forge-Logo-Mark.png" alt="">
+        <div class="brand-text"><b data-i18n="appname">فورج</b><small>FORGE</small></div>
+      </div>
+      <nav id="nav">
+        <div class="nav-group" data-group="browse" data-open="true">
+          <button class="nav-group-head" data-act="nav-group" data-id="browse"
+            data-i18n-title="browse" title="تصفح" aria-expanded="true">
+            <span data-i18n="browse">تصفح</span>
+            <svg><use href="#i-chevron"/></svg>
+          </button>
+          <div class="nav-group-items">
+            <button class="nav-item active" data-view="home" data-i18n-title="home" title="الرئيسية"><svg><use href="#i-home"/></svg><span data-i18n="home">الرئيسية</span></button>
+            <button class="nav-item" data-view="discover" data-i18n-title="discover" title="اكتشف"><svg><use href="#i-compass"/></svg><span data-i18n="discover">اكتشف</span></button>
+            <button class="nav-item" data-view="series" data-i18n-title="series" title="مسلسلات"><svg><use href="#i-stack"/></svg><span data-i18n="series">مسلسلات</span></button>
+            <button class="nav-item" data-view="movies" data-i18n-title="movies" title="أفلام"><svg><use href="#i-clapper"/></svg><span data-i18n="movies">أفلام</span></button>
+            <button class="nav-item" data-view="anime" data-i18n-title="anime" title="أنمي وكرتون"><svg><use href="#i-sparkle"/></svg><span data-i18n="anime">أنمي وكرتون</span></button>
+            <button class="nav-item" data-view="live" data-i18n-title="live" title="مباشر"><svg><use href="#i-broadcast"/></svg><span data-i18n="live">مباشر</span></button>
+            <button class="nav-item" data-view="calendar" data-i18n-title="calendar" title="التقويم"><svg><use href="#i-calendar"/></svg><span data-i18n="calendar">التقويم</span></button>
+          </div>
+        </div>
+        <div class="nav-group" data-group="account" data-open="true">
+          <button class="nav-group-head" data-act="nav-group" data-id="account"
+            data-i18n-title="accountNav" title="حسابي" aria-expanded="true">
+            <span data-i18n="accountNav">حسابي</span>
+            <svg><use href="#i-chevron"/></svg>
+          </button>
+          <div class="nav-group-items">
+            <button class="nav-item" data-view="library" data-i18n-title="library" title="مكتبتي"><svg><use href="#i-bookmark"/></svg><span data-i18n="library">مكتبتي</span></button>
+            <button class="nav-item" data-view="settings" data-i18n-title="settings" title="الإعدادات"><svg><use href="#i-sliders"/></svg><span data-i18n="settings">الإعدادات</span></button>
+          </div>
+        </div>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="live-dot"></div>
+        <span id="cacheStatus" data-i18n="loading">جاري التحميل...</span>
+        <button class="nav-collapse" data-act="sidebar-collapse" aria-label="طي القائمة" title="طي القائمة">
+          <svg><use href="#i-panel"/></svg><span data-i18n="collapse">طي القائمة</span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="topbar">
+        <div class="topbar-title" id="viewTitle" data-i18n="home">الرئيسية</div>
+        <div class="top-search">
+          <svg><use href="#i-search"/></svg>
+          <input id="globalSearch" type="search" placeholder="ابحث عن أفلام، مسلسلات، أشخاص..." data-i18n-ph="searchph">
+        </div>
+        <button id="langBtn" class="pill" title="Language">ع / EN</button>
+        <button id="refreshBtn" class="pill" data-i18n="refresh">تحديث</button>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+
+<div id="detail" class="overlay hidden">
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail-inner">
+    <button class="close-btn" id="detailClose" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 13 13" fill="none"><path d="M3.5 3.5l6 6M9.5 3.5l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<div id="setupModal" class="overlay">
+  <div class="modal-box setup-box">
+    <div class="setup-icon"><svg><use href="#i-sliders"/></svg></div>
+    <h2 data-i18n="setupTitle">اربط حسابك</h2>
+    <p class="setup-sub" data-i18n="setupSub">أدخل رابط المزوّد وبيانات حسابك.</p>
+    <div class="config-fields">
+      <label><span data-i18n="serverUrl">رابط المزوّد</span>
+        <input id="setupBase" type="url" dir="ltr" data-i18n-ph="serverUrlPh" placeholder="http://example.com:80"></label>
+      <label><span data-i18n="username">اسم المستخدم</span>
+        <input id="setupUser" dir="ltr" autocomplete="username"></label>
+      <label><span data-i18n="password">كلمة المرور</span>
+        <input id="setupPass" type="password" dir="ltr" autocomplete="current-password"></label>
+    </div>
+    <button class="btn-main" style="width:100%;margin-top:20px" data-act="setup-save">
+      <span data-i18n="saveConfig">حفظ وبدء التحميل</span></button>
+  </div>
+</div>
+
+<div id="customModal" class="overlay hidden">
+  <div class="modal-box">
+    <div class="row-head"><h2 data-i18n="customizeHome">تخصيص الصفحة</h2>
+      <button class="pill" id="customClose">✕</button></div>
+    <div id="customList"></div>
+  </div>
+</div>
+
+<div id="player" class="overlay hidden">
+  <div class="player-stage" id="playerStage">
+    <video id="video" playsinline></video>
+    <canvas id="playerCanvas" class="player-canvas hidden" aria-hidden="true"></canvas>
+    <div id="playerCaption" class="player-caption hidden" aria-live="off"></div>
+    <div class="player-scrim" aria-hidden="true"></div>
+
+    <div class="player-top">
+      <button id="playerBack" class="player-icon" aria-label="Back" title="Back">
+        <svg><use href="#i-back"/></svg>
+      </button>
+      <div class="player-heading">
+        <b id="playerTitle"></b>
+        <small id="playerSub"></small>
+        <small id="playerTime" class="player-time"></small>
+      </div>
+      <div class="player-actions">
+        <span id="playerQuality" class="player-chip hidden"></span>
+        <button id="playerLock" class="player-icon" aria-label="Lock controls" title="Lock controls (L)">
+          <svg><use href="#i-lock"/></svg>
+        </button>
+        <button id="playerSleep" class="player-icon" aria-label="Sleep timer" title="Sleep timer (S)">
+          <svg><use href="#i-sleep"/></svg>
+        </button>
+        <button id="playerClose" class="player-icon" aria-label="Close" title="Close">
+          <svg width="18" height="18" viewBox="0 0 13 13" fill="none"><path d="M3.5 3.5l6 6M9.5 3.5l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="playerAction" class="player-action hidden" aria-hidden="true">
+      <svg><use href="#i-play"/></svg><span></span>
+    </div>
+
+    <div id="playerVolumeToast" class="player-volume-toast hidden" aria-live="polite">
+      <svg><use href="#i-volume"/></svg><b id="playerVolumeToastVal">100%</b>
+    </div>
+
+    <div id="playerLoading" class="player-loading hidden">
+      <div class="spinner"></div>
+      <b>CONNECTING</b>
+      <button id="playerCancel" class="pill">Cancel</button>
+    </div>
+
+    <button id="playerBigPlay" class="player-bigplay" aria-label="Play" title="Play">
+      <svg><use href="#i-play"/></svg>
+    </button>
+
+    <div id="playerLocked" class="player-locked hidden">
+      <div class="locked-card">
+        <svg><use href="#i-lock"/></svg>
+        <b data-i18n="lockedHint">التحكمات مقفلة</b>
+        <button id="playerUnlock" class="btn-main">
+          <svg><use href="#i-unlock"/></svg><span data-i18n="tapUnlock">اضغط للفتح</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="playerNote" class="player-note hidden"></div>
+
+    <div id="playerStats" class="player-stats hidden" aria-live="polite"></div>
+
+    <div id="playerNextCard" class="player-next-card hidden">
+      <img id="playerNextImage" class="pn-image" alt="" src="branding/Forge-Banner.png">
+      <div class="pn-body">
+        <div class="pn-label"><small id="playerNextLabel"></small><span id="playerNextCount" class="pn-count"></span></div>
+        <b id="playerNextTitle"></b>
+        <div class="pn-actions">
+          <button id="playerNextNow" class="btn-main"></button>
+          <button id="playerNextCancel" class="btn-ghost"></button>
+        </div>
+        <div class="pn-track"><i id="playerNextBar"></i></div>
+      </div>
+    </div>
+
+    <div class="player-bottom">
+      <div class="player-pills" dir="ltr">
+        <button id="playerUpscaleBtn" class="player-pill" data-i18n-title="upscale">
+          <svg><use href="#i-hd"/></svg><span>HD</span>
+        </button>
+        <button id="playerPictureBtn" class="player-pill" data-i18n-title="picture">
+          <svg><use href="#i-sliders"/></svg><span data-i18n="picture">Picture</span>
+        </button>
+        <button id="playerAudioBtn" class="player-pill" data-i18n-title="audio">
+          <svg><use href="#i-audio"/></svg><span data-i18n="audio">Audio</span>
+        </button>
+        <button id="playerSubBtn" class="player-pill" data-i18n-title="subtitles">
+          <svg><use href="#i-cc"/></svg><span data-i18n="subtitles">Subtitles</span>
+        </button>
+        <button id="playerQualityBtn" class="player-pill" data-i18n-title="quality">
+          <svg><use href="#i-quality"/></svg><span data-i18n="quality">Quality</span>
+        </button>
+      </div>
+      <div class="player-seekrow">
+        <div id="playerBuffered" class="player-buffered"></div>
+        <input id="playerSeek" class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="playerHoverTime" class="player-hover-time hidden"></span>
+      </div>
+      <div class="player-controls" dir="ltr">
+        <div class="pc-group">
+          <button id="playerPlay" class="player-icon" aria-label="Play/Pause" title="Play/Pause (Space)">
+            <svg><use href="#i-play"/></svg>
+          </button>
+          <button id="playerBack10" class="player-icon text-icon" title="Back 10s (←)">-10</button>
+          <button id="playerForward10" class="player-icon text-icon" title="Forward 10s (→)">+10</button>
+          <button id="playerJump" class="player-icon" aria-label="Jump to time" title="Jump to time (J)">
+            <svg><use href="#i-jump"/></svg>
+          </button>
+          <button id="playerPrev" class="player-icon" aria-label="Previous episode" title="Previous episode (B)">
+            <svg><use href="#i-prev"/></svg>
+          </button>
+          <button id="playerNext" class="player-icon" aria-label="Next episode" title="Next episode (N)">
+            <svg><use href="#i-next"/></svg>
+          </button>
+          <button id="playerClock" class="player-clock" title="Show time remaining (R)">00:00 / 00:00</button>
+        </div>
+        <div class="pc-group pc-right">
+          <button id="playerSpeed" class="player-icon text-icon" title="Playback speed ([ / ])">1×</button>
+          <button id="playerAspect" class="player-icon" aria-label="Picture mode" title="Picture mode (V)">
+            <svg><use href="#i-aspect"/></svg>
+          </button>
+          <button id="playerStatsBtn" class="player-icon" aria-label="Playback stats" title="Playback stats (I)">
+            <svg><use href="#i-stats"/></svg>
+          </button>
+          <button id="playerPip" class="player-icon" aria-label="Picture in picture" title="Picture in picture (P)">
+            <svg><use href="#i-pip"/></svg>
+          </button>
+          <div id="playerVolumeWrap" class="player-volume" title="Volume (↑ / ↓)">
+            <button id="playerMute" class="player-icon" aria-label="Mute" title="Mute (M)">
+              <svg><use href="#i-volume"/></svg>
+            </button>
+            <input id="playerVolume" class="player-volume-range" type="range"
+              min="0" max="200" step="1" value="100" aria-label="Volume">
+            <span id="playerVolumePct" class="player-volume-pct">100%</span>
+          </div>
+          <button id="playerFull" class="player-icon" aria-label="Fullscreen" title="Fullscreen (F)">
+            <svg><use href="#i-expand"/></svg>
+          </button>
+          <button id="playerExternal" class="player-icon" aria-label="External player" title="External player (X)">
+            <svg><use href="#i-external"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="playerMenu" class="player-menu hidden" role="menu"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

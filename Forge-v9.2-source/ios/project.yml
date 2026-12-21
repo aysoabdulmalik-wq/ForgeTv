@@ -1,0 +1,49 @@
+name: Forge
+options:
+  bundleIdPrefix: com.forge
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  projectFormat: xcode15_0
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "9.2"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Forge:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Forge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.forge.player
+        PRODUCT_NAME: Forge
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Forge/Info.plist
+      properties:
+        CFBundleDisplayName: Forge
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIBackgroundModes:
+          - audio
+        LSApplicationQueriesSchemes:
+          - infuse
+          - vlc-x-callback
+        ITSAppUsesNonExemptEncryption: false
