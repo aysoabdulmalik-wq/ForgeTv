@@ -1,0 +1,51 @@
+name: iOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: Forge-v9.2-source/ios
+        run: xcodegen generate
+
+      - name: Build unsigned app
+        working-directory: Forge-v9.2-source/ios
+        run: |
+          xcodebuild -project Forge.xcodeproj -target Forge -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        working-directory: Forge-v9.2-source/ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/Forge.app Payload/
+          zip -qry Forge-unsigned.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Forge-unsigned-ipa
+          path: Forge-v9.2-source/ios/Forge-unsigned.ipa
+
+      - name: Attach IPA to release
+        if: github.event_name == 'release'
+        working-directory: Forge-v9.2-source/ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" Forge-unsigned.ipa --clobber
