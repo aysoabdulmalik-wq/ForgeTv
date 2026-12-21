@@ -1,0 +1,22 @@
+# Runtime data and credentials - never publish these
+data/
+config.json
+progress.json
+downloads.json
+port.txt
+
+# Build outputs
+dist/
+dist-exe/
+build-exe/
+__pycache__/
+*.pyc
+
+# iOS build outputs
+ios/build/
+ios/Payload/
+ios/*.ipa
+ios/Forge/Info.plist
+ios/*.xcodeproj
+ios/*.xcworkspace
+DerivedData/
